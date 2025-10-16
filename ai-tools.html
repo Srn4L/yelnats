@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/yelnats/">
+<title>AI Tools — Lead Scoring · Cold Email · Chatbot</title>
+<meta name="description" content="In‑browser CRM AI demos (no backend).">
+<link rel="stylesheet" href="assets/css/main.css">
+<meta property="og:title" content="AI Tools — Lead Scoring · Cold Email · Chatbot"><meta property="og:description" content="In‑browser CRM AI demos (no backend).">
+<meta property="og:type" content="website"><meta property="og:url" content="https://srn4l.github.io/yelnats/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Stanley O. Asamoah", "jobTitle": "Administrative & CRM Analyst", "email": "mailto:stanleyasamoah7@outlook.com", "telephone": "tel:+13472965241", "sameAs": ["https://www.linkedin.com/in/stanley-asamoah-4b5855b7"], "url": "https://srn4l.github.io/yelnats/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Stanley Asamoah \u2014 CRM Portfolio", "url": "https://srn4l.github.io/yelnats/", "potentialAction": {"@type": "SearchAction", "target": "https://srn4l.github.io/yelnats/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<div class="nav"><div class="container inner">
+  <a class="logo" href="index.html"><span>Stanley Asamoah · CRM/RevOps</span></a>
+  <div class="links">
+    <a href="index.html" class="active">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="ai-tools.html">AI Tools</a>
+    <a href="roi-calculator.html">ROI</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></div>
+<div class="container section">
+  <h1>Live AI Demos</h1>
+  <p class="small">Runs entirely in‑browser. No external APIs or keys required.</p>
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>Lead Scoring</h2>
+      <form id="lead-form">
+        <div class="grid cols-2">
+          <div><label class="small">Industry</label>
+            <select name="industry"><option>SaaS</option><option>Healthcare</option><option>Finance</option><option>Retail</option><option>Education</option><option>Other</option></select></div>
+          <div><label class="small">Company Size</label><input type="number" name="companySize" placeholder="e.g., 1200"></div>
+          <div><label class="small">Revenue (USD, M)</label><input type="number" name="annualRevenue" placeholder="e.g., 250"></div>
+          <div><label class="small">Seniority</label>
+            <select name="roleSeniority"><option>C-Suite</option><option>VP/Director</option><option>Manager</option><option>IC</option></select></div>
+          <div><label class="small">Intent Signals (0–5)</label><input type="number" name="intentSignals" min="0" max="5" value="2"></div>
+          <div><label class="small">Source</label>
+            <select name="source"><option>Inbound</option><option>Referral</option><option>Outbound</option><option>Event</option><option>Partner</option></select></div>
+        </div>
+        <p><button class="btn" type="submit">Score Lead</button></p>
+        <div class="card" style="background:#fff"><b>Score:</b> <span id="lead-score">—</span></div>
+      </form>
+      <h3>Recent Scores</h3>
+      <table class="table" id="lead-history"><thead><tr>
+        <th>When</th><th>Industry</th><th>Size</th><th>Rev(M)</th><th>Seniority</th><th>Intent</th><th>Source</th><th>Score</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Cold Email Generator</h2>
+      <form id="email-form">
+        <div class="grid cols-2">
+          <div><label class="small">Recipient</label><input name="recipient" placeholder="e.g., VP Sales"></div>
+          <div><label class="small">Tone</label>
+            <select name="tone"><option>Concise</option><option>Warm</option><option>Consultative</option><option>Direct</option></select>
+          </div>
+          <div><label class="small">Pain Point</label><input name="painPoint" placeholder="e.g., slow MQL→SQL"></div>
+          <div><label class="small">Offer</label><input name="offer" placeholder="e.g., automate routing & outreach"></div>
+        </div>
+        <p><button class="btn" type="submit">Generate</button></p>
+        <div class="card" id="email-output">/* Your email will appear here */</div>
+      </form>
+      <h2 style="margin-top:18px">Chatbot Mock</h2>
+      <form id="chat-form"><input name="question" placeholder="Ask about Salesforce, security, ROI, or deployment"><p style="margin-top:10px"><button class="btn">Ask</button></p></form>
+      <div id="chat-log" style="display:grid;gap:10px;margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+<div class="container footer">© 2025-10-16 Stanley O. Asamoah · <a href="resume.html">Resume</a> · <a href="contact.html">Contact</a></div>
+<script src="assets/js/ai-tools.js"></script>
+</body></html>

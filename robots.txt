@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://srn4l.github.io/yelnats/sitemap.xml

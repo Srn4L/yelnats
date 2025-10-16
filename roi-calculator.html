@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="/yelnats/">
+<title>ROI Calculator — CRM Portfolio</title>
+<meta name="description" content="Calculate ROI impact quickly.">
+<link rel="stylesheet" href="assets/css/main.css">
+<meta property="og:title" content="ROI Calculator — CRM Portfolio"><meta property="og:description" content="Calculate ROI impact quickly.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://srn4l.github.io/yelnats/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Stanley O. Asamoah", "jobTitle": "Administrative & CRM Analyst", "email": "mailto:stanleyasamoah7@outlook.com", "telephone": "tel:+13472965241", "sameAs": ["https://www.linkedin.com/in/stanley-asamoah-4b5855b7"], "url": "https://srn4l.github.io/yelnats/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Stanley Asamoah \u2014 CRM Portfolio", "url": "https://srn4l.github.io/yelnats/", "potentialAction": {"@type": "SearchAction", "target": "https://srn4l.github.io/yelnats/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+</head>
+<body>
+<div class="nav"><div class="container inner">
+  <a class="logo" href="index.html"><span>Stanley Asamoah · CRM/RevOps</span></a>
+  <div class="links">
+    <a href="index.html" class="active">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="ai-tools.html">AI Tools</a>
+    <a href="roi-calculator.html">ROI</a>
+    <a href="resume.html">Resume</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</div></div>
+<div class="container section">
+  <h1>ROI Calculator</h1>
+  <div class="grid cols-2">
+    <div class="card">
+      <h2>Inputs</h2>
+      <label class="small">Monthly inbound leads</label><input id="leads" type="number" placeholder="e.g., 250">
+      <label class="small">Lead→Deal conversion %</label><input id="conv" type="number" placeholder="e.g., 6">
+      <label class="small">Avg deal size ($)</label><input id="deal" type="number" placeholder="e.g., 3500">
+      <label class="small">Avg sales cycle (days)</label><input id="cycle" type="number" placeholder="e.g., 30">
+      <label class="small">Monthly CRM/program cost ($)</label><input id="cost" type="number" placeholder="e.g., 600">
+      <p><button class="btn" id="calc">Calculate</button></p>
+    </div>
+    <div class="card">
+      <h2>Outputs</h2>
+      <div id="outDeals" class="small">Expected deals / mo—</div>
+      <div id="outRev" class="small">Expected revenue / mo—</div>
+      <div id="outPayback" class="small">Payback period—</div>
+      <div id="outCycle" class="small">Sales cycle—</div>
+      <p class="small">Tip: Adjust conversion & cost to model adoption scenarios.</p>
+    </div>
+  </div>
+</div>
+<div class="container footer">© 2025-10-16 Stanley O. Asamoah · <a href="resume.html">Resume</a> · <a href="contact.html">Contact</a></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const g=id=>document.getElementById(id);
+  document.getElementById('calc').addEventListener('click',()=>{
+    const leads=+g('leads').value||0;
+    const conv=(+g('conv').value||0)/100;
+    const deal=+g('deal').value||0;
+    const cycle=+g('cycle').value||0;
+    const cost=+g('cost').value||0;
+    const deals=leads*conv;
+    const revenue=deals*deal;
+    const monthlyGain=Math.max(0,revenue-cost);
+    const payback=monthlyGain>0?Math.ceil(cost/monthlyGain)+' mo':'n/a';
+    g('outDeals').textContent='Expected deals / mo — '+deals.toFixed(1);
+    g('outRev').textContent='Expected revenue / mo — $'+revenue.toFixed(0);
+    g('outPayback').textContent='Payback period — '+payback;
+    g('outCycle').textContent='Sales cycle — '+(cycle||'n/a')+' days';
+  });
+});
+</script>
+</body></html>
